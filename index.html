@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ski mars 2027 · 4 pers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de voyage d'un groupe d'amis, clair et précis, guide de station.
+   IDEA: le plan des pistes : les tranches de prix sont des pistes verte/bleue/rouge/noire.
+   PICTURE: panorama de sommets en SVG avec les 7 stations posées comme des repères.
+   COLOUR and TYPE: bleu glacier profond, blanc neige, accents couleurs de pistes ; Sora + Inter.
+   LAYOUT: héros panorama, verdicts, comparatif, puis une fiche guide par station + ses logements. */
+:root{--bg:#f4f8fc;--card:#fff;--ink:#0d2238;--mute:#5a6e84;--line:#dbe5ef;--deep:#0b2a4a;--sky:#9fd4ff;--g:#1f9d55;--b:#1f6fe0;--r:#e0342b;--k:#111;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--b)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#0b2a4a 0%,#164a7c 55%,#2f6fa8 100%);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,5.5vw,56px);font-weight:800;max-width:15ch}
+.hero p{color:#cfe6ff;max-width:62ch;margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+.pano{display:block;width:100%;height:auto;margin-top:26px}
+.stamp{font-size:13px;color:#b9d6f3;margin-top:10px}
+.sec-t{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 22px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(13,34,56,.06)}
+.pick b.k{display:block;font-family:Sora;font-size:13px;color:var(--mute);font-weight:600}
+.pick h3{font-size:22px;margin:6px 0 8px}
+.pick p{margin:0;color:#2c4258;font-size:15px}
+.pick .num{font-family:Sora;font-size:28px;font-weight:800;margin-top:10px;white-space:nowrap}
+.pick .num small{font-size:14px;font-weight:500;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600;background:#eef4fa}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter{height:8px;background:#e3ebf3;border-radius:9px;width:90px;display:inline-block;vertical-align:middle;margin-right:6px}
+.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7cc4ff,#1f6fe0)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,248,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
+.chip{font:600 14px Inter;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chip:focus-visible,.nav:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.st{margin-top:46px}
+.st-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.st-head h2{font-size:clamp(28px,3.6vw,40px)}
+.alt{color:var(--mute);font-size:15px;margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.kv div{background:#f1f6fb;border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-family:Sora;font-size:19px;white-space:nowrap}
+.kv span{font-size:13px;color:var(--mute)}
+.guide h4{font:700 15px Sora;margin:14px 0 4px}
+.guide h4:first-child{margin-top:0}
+.guide p,.guide li{font-size:15px;color:#2c4258;margin:0}
+.guide ul{margin:0;padding-left:18px}
+.warn{background:#fff6e6;border:1px solid #f3d9a6;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.tierh{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font:700 18px Sora}
+.tierh small{font:500 14px Inter;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(13,34,56,.05)}
+.car{position:relative}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:#dfe8f1}
+.ph::-webkit-scrollbar{display:none}
+.ph img{color:transparent;font-size:0;background:#dfe8f1 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><path d="M0 60 L35 20 L55 42 L75 12 L120 60Z" fill="%23b9cde2"/></svg>') center/40% no-repeat;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.nav.p{left:8px}.nav.nx{right:8px}
+.cnt{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:9px}
+.pill{position:absolute;top:10px;left:10px;color:#fff;font:600 12px Inter;padding:4px 10px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font:700 16px/1.3 Sora}
+.meta{font-size:14px;color:var(--mute)}
+.rt{font-size:14px;font-weight:600}
+.badge{display:inline-block;font-size:12px;background:#eef4fa;border-radius:8px;padding:2px 8px;margin-right:4px}
+.chk{font-size:13px;color:#9a5b00}
+.price{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.price b{font:800 22px Sora;white-space:nowrap}
+.price span{font-size:13px;color:var(--mute);white-space:nowrap}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;margin-top:10px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px;color:var(--mute);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font-size:14px;background:#eef4fa;padding:8px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.foot{background:var(--deep);color:#cfe6ff;font-size:14px}
+.foot li{margin-bottom:6px}
+.fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#9aaabb;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.fav[aria-pressed=true]{color:#e0342b}
+.fav:focus-visible{outline:3px solid var(--sky)}
+.chip#favchip[aria-pressed=true]{background:#e0342b;border-color:#e0342b}
+@media(max-width:760px){.st-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.sep{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div id="imgwarn" hidden style="background:#ffe9a8;color:#3b2a00;padding:14px max(5vw,16px);font-size:15px;text-align:center"><b>Les photos sont bloquées par cet aperçu.</b> Téléchargez le fichier puis ouvrez-le par double-clic : il s'ouvrira dans Chrome, Edge ou Firefox avec toutes les photos.</div>
+<header class="band hero"><div class="wrap">
+<h1>Une semaine au ski à 4, 13–20 mars 2027</h1>
+<p>Guide pour 4 personnes : 8 stations d'altitude sélectionnées pour l'enneigement de mi-mars, 61 logements entiers près des pistes répartis en 3 tranches de prix, matériel et forfaits.</p>
+<div class="facts"><span>4 personnes · 7 nuits</span><span>Hors vacances scolaires (fin zone B : 8 mars)</span><span>Logements entiers uniquement</span><span>Prix = total Airbnb ÷ 4</span></div>
+<div class="stamp">Prix et disponibilités mis à jour sur Airbnb le 4 décembre 2026 (1re collecte le 2 décembre), taxes incluses. Ils bougent vite : vérifiez avant de réserver.</div>
+<svg class="pano" viewBox="0 0 1200 230" role="img" aria-label="Panorama des stations par altitude">
+<defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f4ff"/><stop offset="1" stop-color="#9cc7ee"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e9fb"/></linearGradient></defs>
+<path d="M0 170 L90 110 L160 140 L260 60 L340 120 L430 40 L520 110 L600 70 L700 130 L790 50 L880 115 L960 65 L1060 125 L1130 90 L1200 120 L1200 230 L0 230Z" fill="url(#m1)" opacity=".55"/>
+<path d="M0 200 L120 150 L210 175 L300 120 L380 160 L470 100 L560 160 L650 125 L740 170 L830 110 L920 165 L1010 130 L1100 170 L1200 145 L1200 230 L0 230Z" fill="url(#m2)"/>
+<g font-family="Sora" font-size="13" fill="#0b2a4a" font-weight="700" text-anchor="middle" id="pins" stroke="#fff" stroke-width="3" paint-order="stroke"></g>
+</svg>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2 class="sec-t">Nos 3 recommandations</h2>
+<p class="lede">Aucune station ne peut « garantir » 100 % des pistes ouvertes : tout dépend de l'hiver. Mi-mars reste pourtant la période où l'enneigement en altitude est le plus épais de la saison ; on a donc retenu uniquement des stations dont le village est à 1 850 m ou plus avec un sommet au-delà de 3 000 m (glacier pour plusieurs).</p>
+<div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="sec-t">Les stations comparées</h2>
+<p class="lede">Forfait adulte 6 jours (tarif public le plus récent trouvé) et matériel en pack ski intermédiaire. Le budget/pers additionne le logement le moins cher repéré, le forfait et le matériel.</p>
+<div class="scroll"><table class="stack" id="cmp"><thead><tr><th>Station</th><th>Village / sommet</th><th>Domaine</th><th>Fiabilité neige mi-mars</th><th>Forfait 6 j</th><th>Logement dès /pers</th><th>Budget dès /pers</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<nav class="bar" aria-label="Filtres"><div class="wrap" id="filters"></div></nav>
+<main class="band" style="padding-top:10px"><div class="wrap" id="stations"></div></main>
+
+<footer class="band foot"><div class="wrap">
+<h2 class="sec-t" style="color:#fff">Méthode et points à vérifier</h2>
+<ul>
+<li>Recherche Airbnb : 13 → 20 mars 2027, 4 adultes, « logement entier », zone limitée à chaque station. Retenus en priorité : annonces dont le titre mentionne le pied des pistes / ski aux pieds, triées par note × nombre d'avis.</li>
+<li>Tranches (prix total ÷ 4) : <span class="dot" style="background:var(--b)"></span>bleue jusqu'à 250 € · <span class="dot" style="background:var(--r)"></span>rouge 250–350 € · <span class="dot" style="background:var(--k)"></span>noire 350 € et plus. Les quelques annonces sous 150 €/pers sont rangées dans la bleue.</li>
+<li>Le nombre de lits Airbnb inclut souvent un canapé-lit : toutes les annonces acceptent 4 voyageurs (filtre appliqué), mais vérifiez le couchage réel.</li>
+<li>Les annonces marquées « à vérifier » ne mentionnent pas le pied des pistes : elles comblent une tranche vide pour la station.</li>
+<li>Matériel : grille Intersport Val Thorens (6 j = 7 j, 2025-26) : pack Bleu 89 €, Rouge 114 €, Noir 133 €, Gold 164 €. Snowboard chez Intersport dès 52–55 € pour 4 jours dans toutes ces stations. Réserver en ligne tôt donne jusqu'à −45/−50 % chez Skiset.</li>
+<li>Hôtels : pas d'offre jugée exceptionnelle face aux appartements pour 5 ; liens Booking pré-remplis dans chaque fiche pour comparer.</li>
+</ul>
+<p class="stamp">Mise à jour le 4 décembre 2026 : 7 logements du 2 décembre ne sont plus disponibles et ont été remplacés (badge « Nouveau le 4 déc. »).</p>
+</div></footer>
+
+<script>
+{
+const IMG='https://a0.muscache.com/im/pictures/';
+const TIER={1:['Bleue','≤ 250 €/pers','var(--b)'],2:['Rouge','250–350 €/pers','var(--r)'],3:['Noire','350 € +/pers','var(--k)']};
+const RENT=114;
+const S=[
+{k:'LM',name:'Les Menuires',alt:'1 850 m · sommet 2 850 m',vil:1850,top:2850,dom:'3 Vallées · 600 km',snow:4,pass:421,passNote:'3 Vallées 2026-27',
+why:'Le bon plan des 3 Vallées : mêmes pistes que Val Thorens (relié en ~15 min de remontées) pour un logement 2 à 3 fois moins cher. Front de neige au pied des immeubles.',
+neige:'Versants nord/est bien conservés ; le haut du domaine (Pointe de la Masse, Val Thorens 2 300–3 230 m) assure la neige si le bas fatigue en fin d\'après-midi.',
+shops:['La Croisette : le cœur, supermarchés, boulangerie, restos, bars, magasins de location, tout au pied des pistes.','Reberty et Les Bruyères : galeries plus petites mais complètes (supérette, restos), plus calmes.'],
+rent:'Intersport / Skiset à La Croisette, Reberty, Bruyères. Ski 6 j ≈ 89–164 € selon gamme, snowboard dès 52 € (4 j).',
+warn:'Architecture années 70 à La Croisette : choisir Reberty pour plus de charme.',bk:'Les Menuires'},
+{k:'VT',name:'Val Thorens',alt:'2 300 m · sommet 3 230 m',vil:2300,top:3230,dom:'Val Thorens-Orelle 150 km · 3 Vallées 600 km',snow:5,pass:368,passNote:'VT-Orelle ; 421 € en 3 Vallées',
+why:'La plus haute station d\'Europe, élue meilleure station du monde aux World Ski Awards 2026. Le choix le plus sûr pour la neige, mais le plus cher en logement.',
+neige:'Tout le village est au-dessus de 2 300 m : neige froide garantie mi-mars, ouverture jusqu\'en mai.',
+shops:['Station piétonne et compacte : tout à 5–10 min à pied. Place Caron et Péclet concentrent supermarchés, restos et après-ski.'],
+rent:'Intersport (grille de référence) : Bleu 89 €, Rouge 114 €, Noir 133 €, Gold 164 € (6 j). Snowboard dès 55 € (4 j).',
+warn:'Aucune annonce ≤ 250 €/pers, et une seule en tranche rouge (sans mention « pied des pistes »). Pour le budget, logez aux Menuires.',bk:'Val Thorens'},
+{k:'TI',name:'Tignes',alt:'2 100 m · sommet 3 456 m (glacier)',vil:2100,top:3456,dom:'Tignes-Val d\'Isère · 300 km',snow:5,pass:468,passNote:'Tignes-Val d\'Isère',
+why:'Glacier de la Grande Motte et village à 2 100 m : la neige la plus fiable avec Val Thorens, et un vrai choix en tranche rouge.',
+neige:'Enneigement de cœur d\'hiver mi-mars ; le glacier ouvre toute la saison.',
+shops:['Tignes Le Lac : le centre, supermarchés, restos, bars, piscine/Lagon.','Val Claret : en haut, très animé le soir, Sherpa et restos.','Le Lavachet : petit quartier calme à 5 min à pied du Lac.'],
+rent:'Intersport et Skiset au Lac, Val Claret, Lavachet. Ski 6 j ≈ 89–164 €, snowboard dès 52 € (4 j).',
+warn:'Forfait le plus cher du comparatif (468 €). Le Lac est le meilleur compromis commerces + pistes.',bk:'Tignes'},
+{k:'VI',name:'Val d\'Isère',alt:'1 850 m · sommet 3 456 m',vil:1850,top:3456,dom:'Tignes-Val d\'Isère · 300 km',snow:4.5,pass:468,passNote:'Tignes-Val d\'Isère',
+why:'Un vrai village savoyard, le plus de restos et d\'ambiance, même domaine que Tignes. Le plus cher : tout est en tranche noire.',
+neige:'Très bon enneigement en mars grâce aux secteurs hauts (Solaise, Pissaillas) ; le retour au village par la Face peut être dur en fin de journée.',
+shops:['Centre-ville : épiceries, supermarché, des dizaines de restaurants, boutiques.','La Daille : plus excentré, quelques commerces.'],
+rent:'Intersport au centre et au front de neige. Ski 6 j ≈ 89–164 €, snowboard dès 55 € (4 j).',
+warn:'Aucune annonce sous 350 €/pers repérée dans la zone.',bk:'Val d\'Isère'},
+{k:'AR',name:'Les Arcs',alt:'1 600–2 000 m · sommet 3 226 m',vil:1800,top:3226,dom:'Paradiski · 425 km',snow:4,pass:412,passNote:'Paradiski',
+why:'Le meilleur choix d\'annonces dans les trois tranches, avec Paradiski (relié à La Plagne). Arc 1950/2000 pour la neige, Arc 1800 pour les commerces.',
+neige:'Arc 2000 et l\'Aiguille Rouge (3 226 m) tiennent très bien mi-mars ; les pistes basses vers Villaroger ou Peisey peuvent être en neige de printemps.',
+shops:['Arc 1800 : le plus grand (Charvet, Villards, Chantel), supermarchés et restos.','Arc 1950 : petit village piéton, restos et bars.','Arc 2000 : compact, quelques commerces.','Arc 1600 : calme, funiculaire vers Bourg-Saint-Maurice.'],
+rent:'Intersport dans chaque village (1600, 1800, 1950, 2000). Ski 6 j ≈ 89–164 €, snowboard dès 52 € (4 j).',
+warn:'Les « Arc » sont des villages séparés : vérifiez lequel avant de réserver.',bk:'Les Arcs'},
+{k:'LP',name:'La Plagne',alt:'1 970–2 100 m · sommet 3 250 m (glacier)',vil:1970,top:3250,dom:'Paradiski · 425 km',snow:4,pass:412,passNote:'Paradiski',
+why:'Le moins cher pour loger au pied des pistes en altitude, avec des annonces très bien notées. Glacier de Bellecôte pour la sécurité neige.',
+neige:'Les stations d\'altitude (Belle Plagne, Bellecôte, Centre, Aime 2000) sont au-dessus de 1 970 m ; éviter les villages bas (Montchavin, Montalbert) pour mi-mars.',
+shops:['Plagne Centre : galerie commerciale, supermarchés, restos.','Belle Plagne : village piéton avec restos.','Bellecôte, Aime 2000 : galeries intérieures avec supérette.','Plagne Villages / Soleil : calme, à 5–10 min de Plagne Centre.'],
+rent:'Intersport à Plagne Centre, Belle Plagne, Bellecôte, Aime 2000. Ski 6 j ≈ 89–164 €, snowboard dès 52 € (4 j).',
+warn:'Grand domaine éclaté en 11 sites : bien vérifier le quartier.',bk:'La Plagne'},
+{k:'DA',name:'Les Deux Alpes',alt:'1 650 m · sommet 3 600 m (glacier)',vil:1650,top:3600,dom:'Les 2 Alpes · 220 km',snow:3.5,pass:333,passNote:'2026-27',
+why:'Le plus haut glacier skiable de France (3 600 m), un grand village animé et le plus de choix en tranche bleue : 55 logements sous 250 €/pers dans la zone.',
+neige:'Le haut (glacier 3 200–3 600 m) est excellent mi-mars. Mais le village est à 1 650 m : les pistes de retour en station peuvent être en neige de printemps, voire fermer en bas si l\'hiver est sec.',
+shops:['Une longue avenue centrale (av. de la Muzelle) : supermarchés, boulangeries, restos et bars sur toute la longueur.','Centre, près du Jandri Express : le plus pratique, tout à pied.','Nord (Crêtes, télécabine de Venosc) et Sud : plus calmes, navettes gratuites.'],
+rent:'Intersport et Skiset le long de l\'avenue. Ski 6 j ≈ 89–164 €, snowboard dès 52 € (4 j).',
+warn:'Village le plus bas de la sélection : le glacier est sûr, mais « toutes les pistes ouvertes » dépend de l\'hiver pour les retours station.',bk:'Les Deux Alpes'},
+{k:'AH',name:'Alpe d\'Huez',alt:'1 860 m · sommet 3 330 m (glacier)',vil:1860,top:3330,dom:'Grand Domaine · 250 km',snow:3.5,pass:337,passNote:'Grand Domaine 2026-27',
+why:'Station très ensoleillée, grand village plein de commerces et forfait le moins cher. Moins sûre côté neige.',
+neige:'Exposée plein sud : neige qui transforme vite l\'après-midi en mars ; les liaisons basses (Vaujany, Oz, Auris) peuvent fermer selon l\'hiver.',
+shops:['Grand village : nombreux supermarchés, restaurants, bars, navettes gratuites.'],
+rent:'Intersport et Skiset en station. Ski 6 j ≈ 89–164 €, snowboard dès 52 € (4 j).',
+warn:'Bon choix de studios pour 4 en tranche bleue (dès 192 €/pers), mais la neige reste le point faible.',bk:'Alpe d\'Huez'}];
+const L=[{"s": "VT", "t": 2, "id": "8168616", "n": "Studio 25 m² à Val Thorens Centre, wifi", "q": "Centre", "r": "4,77 (105)", "tot": 1223, "b": "Studio · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["106521583/5b8244af_original.jpg", "4ff98f72-0fc6-45f8-a1bd-7dd24d6345d8.jpg", "ce621818-4c2c-40b6-8a53-859a116e9e0f.jpg"], "chk": 1}, {"s": "VT", "t": 3, "id": "16431945", "n": "Centre Val Tho, skis aux pieds, rénové total", "q": "Centre (Péclet)", "r": "4,66 (88)", "tot": 2389, "b": "1 chambre · 5 lits · 1 sdb + WC", "bd": "Superhôte", "ph": ["hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTY0MzE5NDU%3D/original/b1529a51-7e58-482c-80fc-20c33a2e15a0.jpeg", "hosting/Hosting-16431945/original/a820db43-9ba4-47f2-b4ed-45d3e89a5e65.jpeg", "hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTY0MzE5NDU%3D/original/3e651483-bc75-49c5-bbe5-9dda070f63a6.jpeg"]}, {"s": "VT", "t": 3, "id": "30613870", "n": "Ski in / ski out, Val Thorens, charme 4 pers.", "q": "Val Thorens", "r": "4,76 (71)", "tot": 2931, "b": "2 chambres · 5 lits · 1 sdb", "bd": "", "ph": ["79875d69-9623-4d55-a32e-8796e901a78c.jpg", "e3c1506a-41e8-4113-b614-cc2c19d09849.jpg", "7f828f08-7a23-451c-9ea8-425ee182d732.jpg"]}, {"s": "LM", "t": 1, "id": "37207047", "n": "Les Menuires : 2 pièces + cabine au pied des pistes", "q": "Reberty", "r": "4,93 (61)", "tot": 906, "b": "2 chambres · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["5ce7aba0-cb01-45f8-b4d7-6b4eeaf7c6e7.jpg", "062cfea2-d3e9-42bd-89db-b205fb33e4db.jpg", "ed5399bd-4319-4a42-85a7-01c1b640a7e4.jpg"]}, {"s": "LM", "t": 1, "id": "1162244789117332968", "n": "Appartement ski, accès direct aux pistes", "q": "La Croisette", "r": "4,71 (68)", "tot": 961, "b": "1 chambre · 2 lits · 1 sdb", "bd": "", "ph": ["hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTE2MjI0NDc4OTExNzMzMjk2OA%3D%3D/original/ec0c1dcc-ac57-4414-bacd-22a260a3a6bc.jpeg", "hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTE2MjI0NDc4OTExNzMzMjk2OA%3D%3D/original/015fdc97-e4b1-469f-aa4a-e9ff345b7e42.jpeg", "hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTE2MjI0NDc4OTExNzMzMjk2OA%3D%3D/original/cb52f75b-115e-49a8-88af-582a7843ae73.jpeg"]}, {"s": "LM", "t": 1, "id": "29456662", "n": "Les Menuires, skis aux pieds, bien situé", "q": "La Croisette", "r": "4,84 (221)", "tot": 953, "b": "1 chambre · 3 lits · 1 sdb", "bd": "Superhôte", "ph": ["3a3d53a1-a8d8-4a37-bc9e-fff228f7c71c.jpg", "1bc55bbf-fb60-4f82-a027-80218d3631e1.jpg", "miso/Hosting-29456662/original/70b98357-937d-4b80-88cd-2a2ec3776d1a.jpeg"], "ev": "Prix en baisse : −180 €"}, {"s": "LM", "t": 2, "id": "45408634", "n": "Studio 4 p. Les Menuires, aux pieds des pistes", "q": "Reberty", "r": "4,98 (81)", "tot": 1040, "b": "Studio · 1 canapé-lit · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-45408634/original/1fb4cd78-11f7-4fb5-998e-fe7259f5d143.jpeg", "miso/Hosting-45408634/original/10157ea2-1574-44a6-9e6a-29144bb4b562.jpeg", "miso/Hosting-45408634/original/5f033134-0c5d-461d-8edf-c4dd269e816e.jpeg"]}, {"s": "LM", "t": 2, "id": "728268713526341340", "n": "Les Ménuires, La Croisette, au pied des pistes", "q": "La Croisette", "r": "4,83 (72)", "tot": 1151, "b": "3 lits · 1 sdb", "bd": "Superhôte", "ph": ["e98a2e6c-be3d-4f1f-a7e9-a770cad4d9ae.jpg", "miso/Hosting-728268713526341340/original/ada13fce-48f9-4123-9dd3-ce0888c79c52.jpeg", "miso/Hosting-728268713526341340/original/3b72e0f9-35f6-4527-b697-a8a6157b76c0.jpeg"]}, {"s": "LM", "t": 3, "id": "45447657", "n": "Les Ménuires 2p 1ch + coin montagne pieds des pistes", "q": "Reberty", "r": "4,96 (70)", "tot": 1522, "b": "2 chambres · 6 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-45447657/original/c675205b-f45e-4d4b-9908-c9443b3ae325.jpeg", "miso/Hosting-45447657/original/7d01ee67-4db8-46bb-930f-168437ca35d2.jpeg", "miso/Hosting-45447657/original/be2007a0-5298-4748-a6d1-2b0a4f57aa42.jpeg"]}, {"s": "LM", "t": 3, "id": "40615952", "n": "Appartement ski aux pieds Les Menuires, 1 Flocon Or", "q": "La Croisette", "r": "4,8 (66)", "tot": 1477, "b": "1 chambre · 2 lits · 1 sdb", "bd": "Superhôte", "ph": ["1605efc2-575f-4df6-af34-c95351ed4d8a.jpg", "17f4f147-b710-4f66-a645-69677a8a3e54.jpg", "372e2a52-d07c-44a8-9659-d5ece1964108.jpg"]}, {"s": "LM", "t": 3, "id": "32840876", "n": "Appartement au pied de la piste de ski", "q": "La Croisette", "r": "4,77 (53)", "tot": 1458, "b": "2 chambres · 4 lits · 1 sdb + WC", "bd": "Superhôte", "ph": ["27fffff2-4ef8-439d-8e8b-9285e6efc661.jpg", "730b9904-5bf3-4fc7-a97e-1a7f385ee1bb.jpg", "8b55b1b9-36d9-4398-aa4f-d284f67bc6d8.jpg"]}, {"s": "TI", "t": 1, "id": "45445314", "n": "Bel appartement 2/4 pers, au pied des pistes", "q": "Le Lavachet", "r": "4,8 (10)", "tot": 851, "b": "3 lits · 1 sdb", "bd": "", "ph": ["e388810d-35f8-4e0a-839d-99c77dd33bee.jpg", "7b8b63f9-4cd4-44e6-9534-aae843e74db1.jpg", "ec780011-5eb1-44bf-a8af-2cbb62f87a46.jpg"]}, {"s": "TI", "t": 1, "id": "716332768398068237", "n": "Studio 4 personnes à Tignes au pied des pistes", "q": "Le Lac", "r": "4,67 (3)", "tot": 896, "b": "3 lits · 1 sdb", "bd": "", "ph": ["prohost-api/Hosting-716332768398068237/original/6b140c13-4e92-404a-9596-23756987f895.jpeg", "prohost-api/Hosting-716332768398068237/original/9af0bbea-e7ad-4cfd-a465-90250e733a96.jpeg", "prohost-api/Hosting-716332768398068237/original/70142c1a-d041-4b91-b496-a93e931a4a05.jpeg"]}, {"s": "TI", "t": 1, "id": "1804078346216526978", "n": "Ski aux pieds au cœur de Tignes Val Claret", "q": "Val Claret", "r": "Nouveau", "tot": 822, "b": "1 lit · 1 sdb", "bd": "", "ph": ["hosting/Hosting-1804078346216526978/original/c17d570f-d4b0-410c-a862-5b73f117607f.jpeg", "hosting/Hosting-1804078346216526978/original/cb128625-de98-4234-b09e-726d27db6d24.jpeg", "hosting/Hosting-1804078346216526978/original/550b24cf-f9da-41f8-be57-d7e94c98dd12.jpeg"]}, {"s": "TI", "t": 2, "id": "16643986", "n": "Tignes Val Claret, départ skis aux pieds", "q": "Val Claret", "r": "4,78 (55)", "tot": 1179, "b": "1 chambre · 2 lits · 1 sdb", "bd": "", "ph": ["5ac43f0d-c0dd-4ff2-9b63-0507e871f5f0.jpg", "3a27706a-7971-4bcb-abd5-f5de17a9e66e.jpg", "023ea0a9-dc08-4ccd-8385-24b211940f74.jpg"]}, {"s": "TI", "t": 2, "id": "30464882", "n": "Tignes 2100, studio au pied des pistes", "q": "Le Lavachet", "r": "4,65 (54)", "tot": 1081, "b": "Studio · 3 lits · 1 sdb", "bd": "", "ph": ["hosting/Hosting-30464882/original/4aecb6c7-0278-4dc3-89c5-1887e46c19e2.jpeg", "miso/Hosting-30464882/original/93cd0987-d069-498b-be99-7f21c2d111fd.jpeg", "9395b690-c8eb-45e0-a87a-3cb7955d3177.jpg"]}, {"s": "TI", "t": 2, "id": "21378150", "n": "Appartement 4/5 personnes skis aux pieds", "q": "Val Claret", "r": "4,3 (27)", "tot": 1139, "b": "1 chambre · 4 lits · 1 sdb", "bd": "", "ph": ["miso/Hosting-21378150/original/df381254-961a-4384-ba5e-eff8576f5da4.jpeg", "200af906-dd57-478a-bda4-5e75c6f239fb.jpg", "miso/Hosting-21378150/original/09419749-f356-461a-832c-9ff2801a5312.jpeg"]}, {"s": "TI", "t": 3, "id": "28157980", "n": "Tignes : bel appartement au pied des pistes pour 4", "q": "Le Lavachet", "r": "4,9 (172)", "tot": 1477, "b": "2 lits simples · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MjgxNTc5ODA=/original/787ce66f-9857-468b-a28d-2283e3cd974f.jpeg", "f33b3a96-b7fd-4c60-a5f8-6522aec1c089.jpg", "dbd1acca-afcd-42ba-9f1e-9ea698986297.jpg"]}, {"s": "TI", "t": 3, "id": "1207247104765281599", "n": "Studio cabine ski au pied des pistes", "q": "Val Claret", "r": "4,77 (91)", "tot": 1544, "b": "1 chambre · 4 lits · 1 sdb", "bd": "Superhôte", "ph": ["miso/Hosting-1207247104765281599/original/5b36a289-fa66-4c31-937e-a16f2afa22fd.jpeg", "hosting/Hosting-1207247104765281599/original/380a90fa-9922-4f50-a520-3fc537fb3cbd.jpeg", "hosting/Hosting-1207247104765281599/original/d091467a-548a-481a-8c40-e87c803f38f2.jpeg"]}, {"s": "TI", "t": 3, "id": "15489293", "n": "Spacieux, ensoleillé, ski au pied, confort", "q": "Le Lac", "r": "4,87 (69)", "tot": 1799, "b": "1 chambre · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTU0ODkyOTM%3D/original/f7fefdf0-e706-42b2-bc8e-da9cf57fe4d3.jpeg", "hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTU0ODkyOTM%3D/original/0f011bd4-9d16-4211-8e9b-7958460978bd.jpeg", "hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTU0ODkyOTM%3D/original/0de31ae9-e12d-4c4f-95c6-c3d1578acb3a.jpeg"]}, {"s": "VI", "t": 3, "id": "17105449", "n": "Val d'Isère ski au pied, beau T4 centre", "q": "Centre", "r": "4,78 (40)", "tot": 3336, "b": "3 chambres · 4 lits · 2 sdb", "bd": "", "ph": ["1a185e98-89ab-43e1-9e6e-ec2813ed9ff4.jpg", "1627313e-8071-4515-9b43-b4ba6173c3fa.jpg", "78763ce7-a89b-4b57-87d1-8c96ecf2cab6.jpg"]}, {"s": "VI", "t": 3, "id": "795698576568361833", "n": "F3 de standing vue sur les pistes avec garage", "q": "Centre", "r": "4,97 (30)", "tot": 3856, "b": "2 chambres · 2 lits doubles · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["ec9f5071-ead4-4915-8e62-5523d0bb4eb2.jpg", "miso/Hosting-795698576568361833/original/7fc16fe9-df7b-49a2-87be-2ee75fec8a4a.jpeg", "miso/Hosting-795698576568361833/original/b75c1e5b-6123-434f-a436-c2ce4b8b5d6b.jpeg"]}, {"s": "VI", "t": 3, "id": "15391786", "n": "Au pied des pistes avec jacuzzi", "q": "Centre", "r": "4,59 (51)", "tot": 4434, "b": "3 chambres · 5 lits · 2 sdb", "bd": "", "ph": ["6989bf2d-9afe-4883-9231-bbc61af02b7e.jpg", "ca6b93f1-92c1-4db1-aaa6-d1ef1bfe5184.jpg", "fe43363f-2fb7-4747-9e4c-b8cb06a18c34.jpg"]}, {"s": "AR", "t": 1, "id": "30490477", "n": "La Cachette au pied des pistes", "q": "Arc 1600", "r": "4,65 (48)", "tot": 691, "b": "2 chambres · 5 lits · 1 sdb", "bd": "", "ph": ["9e7b4881-afa7-4acf-806b-423859dcd5dc.jpg", "146df923-af88-4c2b-98a5-f9cf8514fc84.jpg", "1ca4178a-7661-4663-bc28-c14fcbc1e338.jpg"]}, {"s": "AR", "t": 1, "id": "14573221", "n": "Arc 2000, skis aux pieds", "q": "Arc 2000", "r": "4,66 (56)", "tot": 849, "b": "1 chambre · 4 lits · 1 sdb", "bd": "", "ph": ["miso/Hosting-14573221/original/f91ed00f-8b2a-4210-bac3-f95afd997303.png", "a9899983-79f7-4946-a985-83309af0c0b6.jpg", "6c5cee2f-4939-4678-8098-98b572aabab5.jpg"]}, {"s": "AR", "t": 2, "id": "31660935", "n": "Superbe studio Arc 2000 skis aux pieds plein sud", "q": "Arc 2000", "r": "4,9 (30)", "tot": 1045, "b": "Studio · 3 lits · 1 sdb", "bd": "", "ph": ["6c35175c-5598-4d03-a001-528bbe01a314.jpg", "399b366b-8782-4111-a350-100920062482.jpg", "98684ca4-abdd-4c50-ac6d-d2c445bd1f81.jpg"]}, {"s": "AR", "t": 2, "id": "740987510824557692", "n": "Arc 2000, joli studio skis aux pieds", "q": "Arc 2000", "r": "4,75 (24)", "tot": 1174, "b": "1 chambre · 4 lits · 1 sdb", "bd": "Superhôte", "ph": ["miso/Hosting-740987510824557692/original/969cb190-5b2f-4456-82e4-b89d6c11cdd3.jpeg", "miso/Hosting-740987510824557692/original/b787a042-ab7c-4b8d-a44c-a6b7d4bf623f.jpeg", "miso/Hosting-740987510824557692/original/08faab07-a006-425d-a057-f3b675757901.jpeg"]}, {"s": "AR", "t": 3, "id": "38420942", "n": "Appartement 56 m² Arc 1800, skis aux pieds", "q": "Arc 1800", "r": "4,91 (45)", "tot": 2102, "b": "3 chambres · 6 lits · 2 sdb", "bd": "Coup de cœur voyageurs", "ph": ["ec11959d-7720-48aa-a266-aa72da3e7e7c.jpg", "hosting/Hosting-38420942/original/2a3eddce-a14f-4bfc-948a-65a2e616f444.jpeg", "4f6c26da-287d-429c-9cb7-a7e6ec57c966.jpg"]}, {"s": "AR", "t": 3, "id": "41125683", "n": "Arcs 1800 pied des pistes, piscine", "q": "Arc 1800", "r": "4,87 (87)", "tot": 2381, "b": "2 chambres · 4 lits · 2 sdb", "bd": "Coup de cœur voyageurs", "ph": ["612442a7-7df5-4703-94fd-e8118386a2f0.jpg", "0f56893d-f06e-461f-8503-3fd2ebb70a82.jpg", "a451e276-1feb-4731-b63e-a55cbf24a403.jpg"]}, {"s": "AR", "t": 3, "id": "15948290", "n": "Accès direct aux pistes, Alpages de Chantel", "q": "Arc 1800 (Chantel)", "r": "4,78 (50)", "tot": 2316, "b": "3 chambres · 5 lits · 1 sdb + WC", "bd": "Superhôte", "ph": ["26e7e332-32af-4a79-9e12-34792692fc85.jpg", "d8eb7283-551a-45ab-9083-20a7f3a8b5a4.jpg", "4e97b439-6d88-4f75-b3ad-6431b7ea7d48.jpg"]}, {"s": "LP", "t": 1, "id": "40696548", "n": "Appartement ski aux pieds à la Plagne Bellecôte", "q": "Bellecôte", "r": "4,82 (208)", "tot": 661, "b": "1 chambre · 2 lits doubles · 1 sdb", "bd": "Superhôte", "ph": ["miso/Hosting-40696548/original/6d6a3e75-5bff-4ebb-a5c0-043933f8f0d8.jpeg", "miso/Hosting-40696548/original/e1007432-45f3-419f-a487-ab8e17d7f1c5.jpeg", "6aa5283c-5b56-43b6-987d-0e7091e359d8.jpg"]}, {"s": "LP", "t": 1, "id": "29955254", "n": "Studio 4 pers. plein sud, skis aux pieds", "q": "La Plagne", "r": "4,74 (134)", "tot": 868, "b": "1 chambre · 3 lits · 1 sdb", "bd": "", "ph": ["1252191a-c583-41c7-b9a3-52122fabe5ff.jpg", "a7f9df99-0780-4719-8d52-53285f97b589.jpg", "5f82e9d2-0858-4fcb-9aa1-b1884a35811c.jpg"]}, {"s": "LP", "t": 1, "id": "14273094", "n": "Studio Aime 2000, pied des pistes", "q": "Aime 2000", "r": "4,79 (110)", "tot": 915, "b": "Studio · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["hosting/Hosting-14273094/original/315b500d-84d1-4f4b-90c1-8af84d677113.jpeg", "6003b5d6-544e-4c5e-8b1e-ba66a58a4c3a.jpg", "f3d2f423-231b-4dac-9eb1-13152655427b.jpg"], "ev": "−4 €"}, {"s": "LP", "t": 2, "id": "22322473", "n": "Aime 2000, appartement 4 pers vue pistes", "q": "Aime 2000", "r": "4,89 (85)", "tot": 1012, "b": "1 chambre · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["hosting/Hosting-22322473/original/ddf4ec88-f19d-4a2d-b4b5-1b8a721a7c0d.jpeg", "292688d0-143a-4a34-aee6-cb9861c9ad4d.jpg", "c6c85d50-05c3-46f4-b49f-cc9e1e6ca701.jpg"]}, {"s": "LP", "t": 2, "id": "48707762", "n": "Skis aux pieds, le Paquebot des Neiges", "q": "Aime 2000", "r": "4,89 (121)", "tot": 1144, "b": "4 lits · 1 sdb", "bd": "Superhôte", "ph": ["15c3579a-3741-4bd8-a782-df8dd6ad2cee.jpg", "9030c089-37e8-4516-b43e-9e878de06f2c.jpg", "a7d95ee4-0c7d-4dfa-a6a5-dbbc641e1f68.jpg"]}, {"s": "LP", "t": 3, "id": "31724908", "n": "Plagne Villages, beau T3 plein sud skis aux pieds", "q": "Plagne Villages", "r": "4,97 (34)", "tot": 1831, "b": "2 chambres · 6 lits · 2 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-31724908/original/45517563-4722-4e23-95d4-3485e0bf3630.jpeg", "miso/Hosting-31724908/original/2cfa76ab-f966-45f3-8eae-e74256d8f7b3.jpeg", "miso/Hosting-31724908/original/42471eb0-0404-4706-859f-cb040ccbd432.jpeg"]}, {"s": "LP", "t": 3, "id": "35269393", "n": "Appartement rénové, skis aux pieds, terrasse Mont-Blanc", "q": "La Plagne", "r": "4,83 (63)", "tot": 1881, "b": "2 chambres · 7 lits · 1 sdb + WC", "bd": "Coup de cœur voyageurs", "ph": ["1590df5d-0c8f-4de1-b6d4-a852ade00deb.jpg", "0e85003f-9fbf-48dd-a467-f7e875df4d1c.jpg", "e77184a3-aae0-4c2d-8a87-bb104cf7f5cb.jpg"]}, {"s": "LP", "t": 3, "id": "4625571", "n": "Ski aux pieds + piscine + wellness", "q": "La Plagne", "r": "4,9 (89)", "tot": 2117, "b": "2 chambres · 4 lits · 1 sdb + WC", "bd": "Coup de cœur voyageurs", "ph": ["7613c6b5-0f5b-418e-923e-3887cab9e1d8.jpg", "58083610/c8363b96_original.jpg", "61757447/5a8255ee_original.jpg"]}, {"s": "DA", "t": 1, "id": "9175750", "n": "Appartement spacieux 4/5 p au pied des pistes", "q": "Nord", "r": "4,65 (52)", "tot": 930, "b": "2 chambres · 4 lits · 1 sdb", "bd": "Superhôte", "ph": ["miso/Hosting-9175750/original/fb953ea6-ee28-429f-acb7-5b9976857bbe.jpeg", "miso/Hosting-9175750/original/8de027d6-1858-4ddc-9433-cf2869a7b771.jpeg", "81290d3e-ec71-42db-b6a6-31737a71c64b.jpg"]}, {"s": "DA", "t": 1, "id": "1311469827560644173", "n": "Vue montagne, centre à pied, parking couvert", "q": "Sud", "r": "4,86 (63)", "tot": 948, "b": "2 chambres · 3 lits · 1 sdb + WC", "bd": "Superhôte", "ph": ["hosting/Hosting-1311469827560644173/original/9f9901b3-4f8e-4080-bdca-45cd0df4cc05.jpeg", "hosting/Hosting-1311469827560644173/original/dccd2d10-0039-429d-9d18-9814e0606f61.jpeg", "hosting/Hosting-1311469827560644173/original/8fa9f989-c8a7-4362-a8c2-cefab9e3b58d.jpeg"]}, {"s": "DA", "t": 2, "id": "43226691", "n": "Centre station, télécabine Jandri, balcon vue piste", "q": "Centre (Jandri)", "r": "4,85 (41)", "tot": 1011, "b": "1 chambre · 3 lits · 1 sdb", "bd": "Superhôte", "ph": ["hosting/Hosting-43226691/original/86fb3ff9-6478-4bd2-b7e7-4d4f8af7fb5b.jpeg", "hosting/Hosting-43226691/original/ae97c92a-c4bb-4fc6-b00d-3f6ba91805cf.jpeg", "7c86c206-cceb-4bdd-8d9c-8ba78b138911.jpg"]}, {"s": "DA", "t": 2, "id": "40720621", "n": "Appartement plein centre, au pied des pistes", "q": "Centre", "r": "4,72 (43)", "tot": 1034, "b": "2 chambres · 3 lits doubles · 1 sdb", "bd": "", "ph": ["miso/Hosting-40720621/original/7714d18e-82ff-4ea2-aebd-a98e8816a306.jpeg", "miso/Hosting-40720621/original/9cf33390-f384-4725-9e90-f9fd820ebf09.jpeg", "fa07ceff-3e02-454b-8afa-98a8bddc6be8.jpg"]}, {"s": "DA", "t": 2, "id": "723668293204346089", "n": "Appartement rénové skis aux pieds", "q": "Nord", "r": "4,85 (52)", "tot": 1394, "b": "2 chambres · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["hosting/Hosting-723668293204346089/original/11e9aebc-014b-4886-93e7-22d5e0b33f36.jpeg", "hosting/Hosting-723668293204346089/original/63e0a0fe-8018-4535-8605-79dec717ab48.jpeg", "hosting/Hosting-723668293204346089/original/44928780-d600-4366-99ef-db210b8a3aab.jpeg"], "ev": "−3 €"}, {"s": "DA", "t": 3, "id": "39846950", "n": "Apt 2 chambres, pied des pistes", "q": "Sud", "r": "4,94 (94)", "tot": 1427, "b": "2 chambres · 4 lits · 1 sdb", "bd": "Superhôte", "ph": ["hosting/Hosting-39846950/original/72835884-27e7-4790-981e-94944d88f7c1.jpeg", "hosting/Hosting-39846950/original/f40368b8-ab40-46d6-a07e-9f094abd3fab.jpeg", "hosting/Hosting-39846950/original/8384021a-dc8a-4230-bac3-c4dc0dc974a6.jpeg"]}, {"s": "DA", "t": 3, "id": "39501993", "n": "Appartement cosy, pied de pistes, cœur de station", "q": "Centre", "r": "4,92 (75)", "tot": 1446, "b": "1 chambre · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["bb28ff38-aeb2-4180-904b-9b6975c828ef.jpg", "fff8385a-eab5-4087-819e-1598f10ea1c1.jpg", "7b0cc580-778b-4080-b177-f578e0d7493e.jpg"]}, {"s": "AH", "t": 1, "id": "54300921", "n": "Agréable studio 4 personnes, retour skis aux pieds", "q": "Alpe d'Huez", "r": "4,76 (139)", "tot": 766, "b": "1 chambre · 3 lits · 1 sdb", "bd": "", "ph": ["miso/Hosting-54300921/original/9acea633-57ae-4a9e-8037-0c87b70e9474.jpeg", "hosting/Hosting-54300921/original/a59e1eae-8be0-4905-94af-6baa27215bcf.jpeg", "hosting/Hosting-54300921/original/0846b66e-2082-4638-b9e5-563e0a26d4e9.jpeg"]}, {"s": "AH", "t": 1, "id": "47767380", "n": "La Bergerie, 4 pers, skis aux pieds", "q": "Alpe d'Huez", "r": "4,63 (70)", "tot": 791, "b": "2 chambres · 3 lits · 1 sdb", "bd": "", "ph": ["hosting/Hosting-47767380/original/a20921fd-5deb-4e57-a142-b5e0a87aa4f5.jpeg", "hosting/Hosting-47767380/original/a43d566c-6c0c-416d-b9b0-d576588bc3c3.jpeg", "hosting/Hosting-47767380/original/5d70d3ee-9b4d-49c1-8ca2-d34a81bdce9e.jpeg"]}, {"s": "AH", "t": 1, "id": "23166187", "n": "Studio rénové sur les pistes, 4 personnes", "q": "Alpe d'Huez", "r": "4,76 (75)", "tot": 913, "b": "Studio · 3 lits · 1 sdb", "bd": "Superhôte", "ph": ["442e44be-dac3-4815-9d37-2dc5bd9cc9ae.jpg", "5039cc89-e478-4e3a-a28d-d6f77ed65df9.jpg", "ce8ed3ae-1f6d-49ad-a4cc-bedaf9bd4ac4.jpg"]}, {"s": "AH", "t": 2, "id": "15866749", "n": "Alpe d'Huez aux pieds des pistes", "q": "Alpe d'Huez", "r": "4,78 (18)", "tot": 1184, "b": "4 lits · 1 sdb", "bd": "", "ph": ["677f0737-519c-422d-80f8-83343fe96510.jpg", "9bdebc82-228b-47a2-ab08-8d58ce594f55.jpg", "40275be5-84f6-4b23-8dcf-84a55e02afbd.jpg"]}, {"s": "AH", "t": 2, "id": "21364920", "n": "Alpe d'Huez, vue imprenable, skis aux pieds", "q": "Alpe d'Huez", "r": "4,78 (65)", "tot": 1316, "b": "1 chambre · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["b0f3bb9b-ece2-4973-b835-344d7c078136.jpg", "255dcf38-c95a-4883-9ec3-68fb2ec6f2bf.jpg", "2c02b5e3-51f3-41e4-8755-4f60e8462c34.jpg"]}, {"s": "AH", "t": 2, "id": "5155218", "n": "Appartement 4 pers, 150 m des remontées", "q": "Alpe d'Huez", "r": "4,37 (38)", "tot": 1320, "b": "1 chambre · 3 lits · 1 sdb", "bd": "", "ph": ["4bda8015-4ad8-41d5-bffa-21e5c1a63319.jpg", "b007dbbf-7d18-4b55-aca6-fbbe54d58e62.jpg", "1927962e-a32a-4afc-a532-87a9ab983a48.jpg"]}, {"s": "AH", "t": 3, "id": "43979432", "n": "Appart cosy 4/5 pers skis aux pieds", "q": "Alpe d'Huez", "r": "4,95 (55)", "tot": 1782, "b": "2 chambres · 3 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-43979432/original/79c46254-eb97-4a71-aec8-2b70dd94635f.jpeg", "4ec51aed-da74-4e98-a4ce-59a56c298cd2.jpg", "miso/Hosting-43979432/original/def7a9d7-fe5f-45f0-ab22-8ce5303da7d5.jpeg"]}, {"s": "AH", "t": 3, "id": "40946825", "n": "Studio pied des pistes", "q": "Alpe d'Huez", "r": "4,54 (83)", "tot": 2035, "b": "Studio · 2 lits · 1 sdb", "bd": "", "ph": ["97a68966-fc63-4de2-b224-2c1323e956d9.jpg", "hosting/Hosting-40946825/original/b3a56a62-6c2a-452e-a49a-b6d3702b2963.jpeg", "hosting/Hosting-40946825/original/cd4ce8a2-78ee-476e-8f55-91c28b0f7233.jpeg"]}, {"s": "AH", "t": 3, "id": "39888667", "n": "Appartement luxe pied pistes, piscine, sauna, hammam", "q": "Alpe d'Huez", "r": "4,92 (83)", "tot": 2271, "b": "2 chambres · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["010b213e-df6b-4611-95e2-d842078d71cd.jpg", "c3fa4959-91dc-4bd4-8a4f-b8660f706454.jpg", "93e9f1b4-ab07-40ca-8169-fefd51aa6ddf.jpg"]}, {"s": "VT", "t": 3, "id": "40215353", "n": "Val Thorens, sur les pistes ! Chaleureux 2 pièces", "q": "Centre", "r": "4,84 (50)", "tot": 2511, "b": "1 chambre · 4 lits · 1 sdb", "bd": "", "ph": ["c6dbbae6-c99c-47d7-80c8-f98b05fdb627.jpg", "hosting/Hosting-40215353/original/4abd999c-b7e5-45f9-a1df-71309046e8e5.jpeg", "8590acd1-4592-4f06-95d3-4c762f8b878c.jpg"], "ev": "Nouveau le 4 déc."}, {"s": "LM", "t": 2, "id": "21466473", "n": "Coz'Y Sud, piste, balcon", "q": "La Croisette", "r": "4,54 (91)", "tot": 1361, "b": "2 chambres · 1 lit · 1 sdb", "bd": "Superhôte", "ph": ["cf06b730-e79f-4d4a-8832-1bb0601fdaea.jpg", "56db6af0-9eaf-42ae-9205-19b8d7e19a12.jpg", "b006b8f0-2e05-49a5-83fc-014f86ad6d43.jpg"], "ev": "Nouveau le 4 déc."}, {"s": "AR", "t": 1, "id": "743790828576591452", "n": "Appartement rénové, skis aux pieds, classé 4*", "q": "Les Arcs", "r": "4,85 (84)", "tot": 985, "b": "1 chambre · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-743790828576591452/original/28481469-56f6-4ac0-b245-9f6b4b04e447.png", "miso/Hosting-743790828576591452/original/361b5820-71bd-483c-9107-0a461302fc00.jpeg", "miso/Hosting-743790828576591452/original/41d1a0af-6993-4e9f-af40-cc4539b1c5fe.jpeg"], "ev": "Nouveau le 4 déc."}, {"s": "AR", "t": 2, "id": "45657422", "n": "Arcs 1800, appartement 4/5 p au pied des pistes", "q": "Arc 1800", "r": "4,6 (55)", "tot": 1322, "b": "2 chambres · 3 lits · 1 sdb", "bd": "", "ph": ["1994d488-5d3c-41e6-8621-5d134233f1c2.jpg", "bc3c1477-25d8-4770-af56-ed9451d48eb1.jpg", "1a3c4d0e-c2fd-4d28-8fde-aa090352db63.jpg"], "ev": "Nouveau le 4 déc."}, {"s": "LP", "t": 2, "id": "38590915", "n": "Plagne Bellecôte, côté sud, aux pieds des pistes", "q": "Bellecôte", "r": "4,98 (40)", "tot": 1148, "b": "1 chambre · 6 lits simples · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["miso/Hosting-38590915/original/a3c7d7a0-44c3-46e7-bd64-a3d539ad3f90.jpeg", "miso/Hosting-38590915/original/260a4f78-837b-42da-8346-7a86db4aa9ac.jpeg", "miso/Hosting-38590915/original/4a7dce3e-5900-48e1-a518-a15e48420e28.jpeg"], "ev": "Nouveau le 4 déc."}, {"s": "DA", "t": 1, "id": "46369122", "n": "Appart cosy, 50 m pistes et commerces, rénové 2020", "q": "Sud", "r": "4,46 (59)", "tot": 823, "b": "1 chambre · 4 lits · 1 sdb", "bd": "", "ph": ["miso/Hosting-46369122/original/fc728ef7-5a87-4fc6-bba7-f8de5bacbaa6.jpeg", "miso/Hosting-46369122/original/00b05899-fbee-42a5-a36b-33aa472079de.jpeg", "miso/Hosting-46369122/original/b1847ce5-e2fc-48c0-ba06-cb55e5120594.jpeg"], "ev": "Nouveau le 4 déc."}, {"s": "DA", "t": 3, "id": "40469483", "n": "Appartement face pistes et glacier avec parking", "q": "Nord", "r": "4,88 (67)", "tot": 2129, "b": "3 chambres · 4 lits · 1 sdb", "bd": "Coup de cœur voyageurs", "ph": ["9d613334-c0ab-4dab-b766-9d3b32092654.jpg", "f4de38fb-45ac-42f8-ba98-416b2636f0ed.jpg", "b8bc9ad5-7485-4ae8-8c2a-55f179585323.jpg"], "ev": "Nouveau le 4 déc."}];
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const pp=l=>l.tot/4;
+const AIR=id=>`https://www.airbnb.fr/rooms/${id}?check_in=2027-03-13&check_out=2027-03-20&adults=5`;
+const BK=n=>`https://www.booking.com/searchresults.fr.html?ss=${encodeURIComponent(n)}&checkin=2027-03-13&checkout=2027-03-20&group_adults=5&no_rooms=1`;
+const AS=n=>`https://www.airbnb.fr/s/${encodeURIComponent(n)}/homes?checkin=2027-03-13&checkout=2027-03-20&adults=5&room_types%5B%5D=Entire%20home%2Fapt`;
+const minPP=k=>Math.min(...L.filter(l=>l.s===k).map(pp));
+const byId=k=>S.find(s=>s.k===k);
+
+// panorama pins
+document.getElementById('pins').innerHTML=[...S].sort((a,b)=>a.top-b.top).map((s,i)=>{const x=70+i*151,y=200-(s.top-2800)/700*160;return `<circle cx="${x}" cy="${y}" r="6" fill="#ff5c8a" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y-14}">${esc(s.name)}</text><text x="${x}" y="${y+24}" font-weight="500" font-size="11" fill="#2f5d8a">${s.top} m</text>`}).join('');
+
+// picks
+const pick=(k,label,id,txt)=>{const l=L.find(x=>x.id===id);return `<article class="pick"><b class="k">${label}</b><h3>${esc(byId(k).name)} · ${esc(l.q)}</h3><p>${txt}</p><div class="num">${eur(pp(l))} <small>/pers logement · ${eur(pp(l)+byId(k).pass+RENT)} avec forfait + skis</small></div><a class="go" href="#st-${k}" style="padding:0 14px;display:inline-flex">Voir la station</a></article>`};
+document.getElementById('picks').innerHTML=
+pick('LM','Meilleur rapport neige / prix','29456662','Skis aux pieds à La Croisette, superhôte noté 4,84 sur 221 avis, en baisse de 180 € depuis le 2 décembre, et tout le domaine des 3 Vallées dont Val Thorens à 3 230 m.')+
+pick('TI','Neige la plus sûre','16643986','Tignes à 2 100 m avec glacier : quasi aucun risque de pistes fermées. Départ skis aux pieds à Val Claret, 4,78 sur 55 avis.')+
+pick('LP','Petit budget sans sacrifier l\'altitude','40696548','Bellecôte à 1 930 m skis aux pieds, superhôte noté 4,82 sur 208 avis, accès Paradiski et glacier de Bellecôte.');
+
+// comparison
+document.querySelector('#cmp tbody').innerHTML=S.map(s=>`<tr><td><a href="#st-${s.k}"><b>${esc(s.name)}</b></a></td><td>${esc(s.alt)}</td><td>${esc(s.dom)}</td><td><span class="meter"><i style="width:${s.snow*20}%"></i></span>${String(s.snow).replace('.',',')}/5</td><td class="n">${eur(s.pass)}</td><td class="n">${eur(minPP(s.k))}</td><td class="n">${eur(minPP(s.k)+s.pass+RENT)}</td></tr>`).join('');
+
+// filters
+let fS='all',fT=0,sort='price',fF=false;
+let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('ski27fav4')||'[]'))}catch(e){}
+const saveF=()=>{try{localStorage.setItem('ski27fav4',JSON.stringify([...FAV]))}catch(e){}};
+const updN=()=>{document.getElementById('favn').textContent=FAV.size};
+const F=document.getElementById('filters');
+F.innerHTML=`<button class="chip" data-s="all" aria-pressed="true">Toutes</button>`+S.map(s=>`<button class="chip" data-s="${s.k}" aria-pressed="false">${esc(s.name)}</button>`).join('')+
+`<span class="sep"></span><button class="chip" data-t="0" aria-pressed="true">Tous prix</button>`+[1,2,3].map(t=>`<button class="chip" data-t="${t}" aria-pressed="false"><span class="dot" style="background:${TIER[t][2]}"></span>${TIER[t][1]}</button>`).join('')+
+`<span class="sep"></span><button class="chip" id="favchip" data-f="1" aria-pressed="false">♥ Favoris (<span id="favn">0</span>)</button><button class="chip" id="favcopy">Copier mes favoris</button><span class="sep"></span><button class="chip" data-o="price" aria-pressed="true">Prix ↑</button><button class="chip" data-o="note" aria-pressed="false">Note ↓</button>`;
+F.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.id==='favcopy'){copyF(b);return}
+ if(b.dataset.f){fF=!fF;b.setAttribute('aria-pressed',fF)}
+ if(b.dataset.s){fS=b.dataset.s;F.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ if(b.dataset.t){fT=+b.dataset.t;F.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ if(b.dataset.o){sort=b.dataset.o;F.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ render();});
+const note=r=>parseFloat((r||'0').replace(',','.'))||0;
+
+const card=l=>{const s=byId(l.s);return `<article class="card"><div class="car"><div class="ph" tabindex="0" aria-label="Photos">${l.ph.map((p,i)=>`<img loading="eager" src="${(window.EMB&&EMB[p])||IMG+p+'?im_w=720'}" alt="${esc(l.n)} photo ${i+1}">`).join('')}</div>
+<button class="nav p" aria-label="Photo précédente">‹</button><button class="nav nx" aria-label="Photo suivante">›</button><span class="cnt">1/${l.ph.length}</span>
+<button class="fav" data-id="${l.id}" aria-pressed="${FAV.has(l.id)}" aria-label="Ajouter aux favoris">♥</button>
+<span class="pill" style="background:${TIER[l.t][2]}">${TIER[l.t][0]}</span></div>
+<div class="body"><h3>${esc(l.n)}</h3><div class="meta">${esc(s.name)} · ${esc(l.q)}</div><div class="meta">${esc(l.b)}</div>
+<div><span class="rt">★ ${esc(l.r)}</span> ${l.bd?`<span class="badge">${esc(l.bd)}</span>`:''}</div>
+${l.ev?`<div><span class="badge" style="background:#e6f6ec;color:#1f7a45">${esc(l.ev)}</span></div>`:''}
+${l.chk?'<div class="chk">« Pied des pistes » non mentionné : distance aux pistes à vérifier</div>':''}
+<div class="price"><div><b>${eur(pp(l))}</b><br><span>par personne</span></div><div style="text-align:right"><span>${eur(l.tot)} au total</span><br><span>≈ ${eur(pp(l)+s.pass+RENT)} avec forfait + skis</span></div></div>
+<a class="go" href="${AIR(l.id)}" target="_blank" rel="noopener">Voir sur Airbnb</a></div></article>`};
+
+function render(){
+ const W=document.getElementById('stations');
+ W.innerHTML=S.filter(s=>fS==='all'||s.k===fS).map(s=>{
+  const ls=L.filter(l=>l.s===s.k&&(!fT||l.t===fT)&&(!fF||FAV.has(l.id))).sort((a,b)=>sort==='price'?a.tot-b.tot:note(b.r)-note(a.r));
+  if(fF&&!ls.length)return '';
+  const tiers=(fT?[fT]:[1,2,3]).filter(t=>!fF||ls.some(l=>l.t===t)).map(t=>{const x=ls.filter(l=>l.t===t);return `<div class="tierh"><span class="dot" style="background:${TIER[t][2]};width:14px;height:14px"></span>Piste ${TIER[t][0].toLowerCase()} <small>${TIER[t][1]}</small></div>`+(x.length?`<div class="grid">${x.map(card).join('')}</div>`:`<div class="empty">Aucun logement entier près des pistes trouvé dans cette tranche pour ${esc(s.name)} à ces dates.</div>`)}).join('');
+  return `<section class="st" id="st-${s.k}"><div class="st-head"><div><h2>${esc(s.name)}</h2><div class="alt">${esc(s.alt)} · ${esc(s.dom)}</div>
+  <p style="margin:12px 0 0">${esc(s.why)}</p>
+  <div class="kv"><div><b>${String(s.snow).replace('.',',')}/5</b><span>fiabilité neige mi-mars</span></div><div><b>${eur(s.pass)}</b><span>forfait 6 j (${esc(s.passNote)})</span></div><div><b>89–164 €</b><span>location ski 6 j (estim.)</span></div><div><b>${eur(minPP(s.k))}</b><span>logement le moins cher /pers</span></div></div>
+  <div class="links"><a href="${AS(s.bk)}" target="_blank" rel="noopener">Toutes les annonces Airbnb</a><a href="${BK(s.bk)}" target="_blank" rel="noopener">Comparer sur Booking</a></div></div>
+  <div class="guide"><h4>Neige</h4><p>${esc(s.neige)}</p><h4>Commerces et restos par quartier</h4><ul>${s.shops.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Location ski / snow</h4><p>${esc(s.rent)}</p><div class="warn">${esc(s.warn)}</div></div></div>${tiers}</section>`}).join('')||(fF?'<div class="empty" style="margin-top:30px">Aucun favori ici : cliquez sur le ♥ d\'un logement pour l\'ajouter.</div>':'');
+ W.querySelectorAll('.car').forEach(c=>{const ph=c.querySelector('.ph'),n=c.querySelectorAll('img').length,cnt=c.querySelector('.cnt');
+  const go=d=>ph.scrollBy({left:d*ph.clientWidth,behavior:'smooth'});
+  c.querySelector('.p').onclick=()=>go(-1);c.querySelector('.nx').onclick=()=>go(1);
+  ph.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+  ph.addEventListener('scroll',()=>{cnt.textContent=(Math.round(ph.scrollLeft/ph.clientWidth)+1)+'/'+n},{passive:true});});
+}
+render();updN();
+document.getElementById('stations').addEventListener('click',e=>{const h=e.target.closest('.fav');if(!h)return;const id=h.dataset.id;
+ if(FAV.has(id))FAV.delete(id);else FAV.add(id);saveF();updN();
+ if(fF)render();else h.setAttribute('aria-pressed',FAV.has(id));});
+function copyF(b){const t=L.filter(l=>FAV.has(l.id)).map(l=>`♥ ${l.n} · ${byId(l.s).name} (${l.q}) · ${eur(pp(l))}/pers (${eur(l.tot)} total) · ${AIR(l.id)}`).join('\n')||'Aucun favori pour l\'instant';
+ const done=m=>{const o=b.textContent;b.textContent=m;setTimeout(()=>b.textContent=o,1800)};
+ try{navigator.clipboard.writeText(t).then(()=>done('Copié !'),()=>done('Copie impossible'))}catch(e){done('Copie impossible')}}
+let ok=0;document.querySelectorAll('.ph img').forEach(i=>{if(i.complete&&i.naturalWidth)ok++;i.addEventListener('load',()=>{ok++;document.getElementById('imgwarn').hidden=true},{once:true})});
+setTimeout(()=>{if(!ok)document.getElementById('imgwarn').hidden=false},2500);
+}
+</script>
+</body></html>
